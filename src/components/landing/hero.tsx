@@ -8,7 +8,7 @@ import { hero, heroStats } from "@/lib/landing-data";
 export function Hero() {
   return (
     <Frame
-      className="overflow-hidden md:pt-5 md:pb-4 lg:flex lg:min-h-dvh lg:flex-col lg:pt-5 lg:pb-6 desktop-short:pt-4 desktop-short:pb-4"
+      className="overflow-hidden pt-4 md:pt-5 md:pb-4 lg:flex lg:min-h-[calc(100dvh-4rem)] lg:flex-col lg:pt-5 lg:pb-6 desktop-short:pt-4 desktop-short:pb-4"
       innerClassName="text-center md:max-w-none md:px-5 lg:flex lg:flex-1 lg:flex-col lg:px-5"
       backdrop={
         <div
