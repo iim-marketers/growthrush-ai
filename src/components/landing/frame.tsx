@@ -14,6 +14,23 @@ export const cardRail =
 
 export const cardRailItem = "w-[82%] shrink-0 snap-center md:w-auto md:shrink";
 
+const rowSpan = {
+  1: "md:col-span-6",
+  2: "md:col-span-3",
+  3: "md:col-span-2",
+} as const;
+
+export function balancedSpans(count: number) {
+  const rows = Math.ceil(count / 3);
+  const base = Math.floor(count / rows);
+  const extra = count % rows;
+  return Array.from({ length: rows }, (_, row) =>
+    row < extra ? base + 1 : base,
+  ).flatMap((size) =>
+    Array<string>(size).fill(rowSpan[size as keyof typeof rowSpan]),
+  );
+}
+
 export function Frame({
   id,
   className,
