@@ -5,8 +5,17 @@ export type FeaturePage = DetailPage & { image: string };
 
 export const featuresHub = {
   metaTitle: "AI Lead Generator & AI Marketing Platform",
+  keywords: [
+    "ai lead generator",
+    "ai marketing",
+    "ai marketing platform",
+    "ai for marketing",
+    "ai lead generation",
+    "whatsapp lead generation",
+    "meta ads automation",
+  ],
   description:
-    "GrowthRush.ai is an end-to-end AI lead generator that writes your Meta ads, targets local buyers, optimises daily bids and delivers enquiries straight to WhatsApp.",
+    "GrowthRush.ai is an end-to-end AI lead generator: it writes your Meta ads, targets local buyers, optimises daily bids and sends enquiries to WhatsApp.",
   title:
     "AI Lead Generator & AI Marketing Platform Built for Real WhatsApp Conversations",
   intro:
@@ -38,7 +47,15 @@ export const featurePages: FeaturePage[] = [
     name: "AI Ad Creator",
     summary:
       "Generates conversion-focused Meta ad copy and creative designs tailored to your offer, with mandatory pre-launch approval.",
-    metaTitle: "AI Ad Creator: Automated Meta Ad Copy & Creative Design",
+    metaTitle: "AI Ad Creator: Meta Ad Copy & Creatives",
+    keywords: [
+      "ai ad creator",
+      "ai ad copy generator",
+      "meta ad creative",
+      "ai creative advertising",
+      "facebook ad copy ai",
+      "ai marketing",
+    ],
     description:
       "GrowthRush's AI Ad Creator drafts headlines, primary copy and visual concepts for Meta ads, tailored to your offer, with 100% pre-launch approval.",
     title:
@@ -100,7 +117,15 @@ export const featurePages: FeaturePage[] = [
     name: "WhatsApp Lead Delivery",
     summary:
       "Routes verified enquiries straight to your WhatsApp within seconds so sales teams respond while buyer intent is peaking.",
-    metaTitle: "WhatsApp Lead Delivery: Instant Lead Routing & Alerts",
+    metaTitle: "WhatsApp Lead Delivery: Instant Lead Alerts",
+    keywords: [
+      "whatsapp lead delivery",
+      "whatsapp lead alerts",
+      "speed to lead",
+      "lead routing",
+      "ai lead generation",
+      "meta lead ads whatsapp",
+    ],
     description:
       "Push every verified Meta ad enquiry to your sales team's WhatsApp in seconds, with the prospect's name, number and the campaign they clicked.",
     title: "Instant Lead Routing and Real-Time Alerts to WhatsApp",
@@ -143,7 +168,15 @@ export const featurePages: FeaturePage[] = [
     name: "Local Targeting Engine",
     summary:
       "Uses geo-radius targeting synced to your Google Business Profile to eliminate wasted impressions.",
-    metaTitle: "Local Targeting Engine: Geo-Radius Meta Ads Synced to Google",
+    metaTitle: "Local Targeting Engine: Geo-Radius Meta Ads",
+    keywords: [
+      "local targeting",
+      "geo radius targeting",
+      "hyperlocal facebook ads",
+      "google business profile ads",
+      "ai for marketing",
+      "local lead generation",
+    ],
     description:
       "Hyperlocal geo-radius targeting on Meta, synced to your Google Business Profile, so your budget only reaches buyers within realistic travel distance.",
     title:
@@ -187,7 +220,15 @@ export const featurePages: FeaturePage[] = [
     name: "Auto-Budget Optimizer",
     summary:
       "Adjusts daily bids automatically to lower Cost Per Lead (CPL) inside your own Meta ad account, starting at ₹300/day.",
-    metaTitle: "Auto-Budget Optimizer: Daily Bid Management to Lower CPL",
+    metaTitle: "Auto-Budget Optimizer: Lower Your Cost Per Lead",
+    keywords: [
+      "auto budget optimizer",
+      "meta ads bid management",
+      "lower cost per lead",
+      "cpl optimization",
+      "ai lead generation",
+      "facebook ads budget",
+    ],
     description:
       "Automated daily bid and budget management that shifts spend toward winning audiences and pauses weak creatives to steadily lower your Cost Per Lead.",
     title: "Automated Daily Bid Management to Lower Cost Per Lead",

@@ -1,18 +1,33 @@
 import type { Point } from "./types";
 
 export const resourcesHub = {
-  metaTitle: "Resources: Meta Ads, WhatsApp Lead-Gen Guides & Free Tools",
+  metaTitle: "Meta Ads & WhatsApp Lead-Gen Resources",
+  keywords: [
+    "meta ads guides",
+    "whatsapp marketing resources",
+    "lead generation tools",
+    "ai lead generation",
+  ],
   description:
-    "Guides, a free WhatsApp marketing playbook and a CPL & ROI calculator to help you turn Meta ads into predictable WhatsApp revenue.",
+    "Guides, a free WhatsApp marketing playbook and a CPL & ROI calculator to help business owners and agencies turn Meta ads into predictable WhatsApp revenue.",
   title: "Resources to Turn Paid Social into Predictable WhatsApp Revenue",
   intro:
     "Guides, playbooks and free tools for business owners, growth marketers and agencies running **AI lead generation** on Meta and WhatsApp.",
 };
 
 export const blog = {
-  metaTitle: "Meta Ads, AI Marketing & B2B Lead Generation Guides",
+  metaTitle: "Blog: Meta Ads & B2B Lead Generation Guides",
+  keywords: [
+    "meta ads guide",
+    "ai marketing blog",
+    "b2b lead generation",
+    "best lead generation for realtors",
+    "lead generation for marketing agencies",
+    "franchise lead generation",
+    "b2b lead list companies",
+  ],
   description:
-    "Actionable playbooks for business owners, growth marketers and agencies looking to turn paid social into predictable WhatsApp revenue.",
+    "Guides on Meta ads, AI marketing and B2B lead generation for business owners, growth marketers and agencies turning paid social into WhatsApp revenue.",
   title: "Meta Ads, AI Marketing & B2B Lead Generation Guides",
   intro:
     "Actionable playbooks written for business owners, growth marketers, and agencies looking to turn paid social into predictable WhatsApp revenue.",
@@ -53,7 +68,14 @@ export const blog = {
 };
 
 export const playbook = {
-  metaTitle: "Free WhatsApp Marketing & Lead Conversion Playbook",
+  metaTitle: "Free WhatsApp Marketing Playbook",
+  keywords: [
+    "whatsapp marketing playbook",
+    "whatsapp marketing guide",
+    "whatsapp follow up scripts",
+    "speed to lead",
+    "ai lead generation",
+  ],
   description:
     "Download the free guide to pairing AI lead generation with high-converting WhatsApp sales workflows: speed-to-lead, follow-up scripts and no-show reduction.",
   title: "The Complete WhatsApp Marketing & Lead Conversion Playbook",
@@ -81,9 +103,16 @@ export const playbook = {
 };
 
 export const calculator = {
-  metaTitle: "Free CPL & ROI Calculator: Estimate Monthly Leads by Industry",
+  metaTitle: "Free CPL & ROI Calculator for Meta Ads",
+  keywords: [
+    "cpl calculator",
+    "cost per lead calculator",
+    "roi calculator",
+    "meta ads calculator",
+    "facebook ads lead calculator",
+  ],
   description:
-    "Model expected monthly leads, Cost Per Lead and return on ad spend by industry and daily Meta budget, starting from ₹300/day.",
+    "Free CPL & ROI calculator: model monthly leads, Cost Per Lead and return on ad spend for your industry and daily Meta budget, starting from ₹300/day.",
   title:
     "Free CPL & ROI Calculator: Estimate Monthly Leads by Industry & Spend",
   intro:
@@ -182,7 +211,14 @@ export const industryBenchmarks: IndustryBenchmark[] = [
 ];
 
 export const about = {
-  metaTitle: "About GrowthRush.ai: Built by IIT-Bombay AI Scientists",
+  metaTitle: "About Us: Built by IIT-Bombay AI Scientists",
+  keywords: [
+    "about growthrush",
+    "iit bombay ai",
+    "estrellingent technology",
+    "ai lead generator",
+    "ai marketing company",
+  ],
   description:
     "GrowthRush.ai is built by AI scientists from IIT-Bombay and developed by Estrellingent Technology Private Limited to deliver measurable customer conversations.",
   title: "About GrowthRush.ai: Built by IIT-Bombay AI Scientists",

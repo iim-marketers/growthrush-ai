@@ -7,20 +7,16 @@ import {
   StepList,
 } from "@/components/site/blocks";
 import { CplCalculator } from "@/components/site/cpl-calculator";
+import { SITE_URL } from "@/lib/site";
 import { JsonLd } from "@/components/seo/json-ld";
 import { calculator } from "@/lib/marketing/resources";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
+import { orgRef, pageJsonLd, pageMetadata } from "@/lib/marketing/seo";
 
 const path = "/resources/tools/cpl-calculator";
 
-const crumbs = [
-  { label: "Home", href: "/" },
-  { label: "Resources", href: "/resources" },
-  { label: "CPL & ROI Calculator", href: path },
-];
-
 export const metadata = pageMetadata({
   title: calculator.metaTitle,
+  keywords: calculator.keywords,
   description: calculator.description,
   path,
 });
@@ -28,9 +24,23 @@ export const metadata = pageMetadata({
 export default function CplCalculatorPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={pageJsonLd({
+          path,
+          name: calculator.title,
+          description: calculator.description,
+          mainEntity: {
+            "@type": "WebApplication",
+            name: "GrowthRush CPL & ROI Calculator",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Any",
+            url: `${SITE_URL}${path}`,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+            provider: orgRef,
+          },
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow="Free tool"
         icon={Calculator}
         title={calculator.title}

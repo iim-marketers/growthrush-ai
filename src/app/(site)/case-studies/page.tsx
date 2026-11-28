@@ -9,15 +9,11 @@ import {
 import { StudyLogo } from "@/components/site/study-logo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { caseStudiesHub, caseStudyPages } from "@/lib/marketing/case-studies";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
-
-const crumbs = [
-  { label: "Home", href: "/" },
-  { label: "Case Studies", href: "/case-studies" },
-];
+import { pageJsonLd, pageMetadata } from "@/lib/marketing/seo";
 
 export const metadata = pageMetadata({
   title: caseStudiesHub.metaTitle,
+  keywords: caseStudiesHub.keywords,
   description: caseStudiesHub.description,
   path: "/case-studies",
 });
@@ -25,9 +21,19 @@ export const metadata = pageMetadata({
 export default function CaseStudiesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={pageJsonLd({
+          type: "CollectionPage",
+          path: "/case-studies",
+          name: caseStudiesHub.title,
+          description: caseStudiesHub.description,
+          items: caseStudyPages.map((p) => ({
+            name: p.title,
+            path: `/case-studies/${p.slug}`,
+          })),
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow="Case Studies"
         icon={Trophy}
         title={caseStudiesHub.title}

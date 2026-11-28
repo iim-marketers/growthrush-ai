@@ -5,26 +5,35 @@ import { ContactCards } from "@/components/site/contact-cards";
 import { FaqList } from "@/components/site/faq-list";
 import { JsonLd } from "@/components/seo/json-ld";
 import { help } from "@/lib/marketing/resources";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
+import { orgRef, pageJsonLd, pageMetadata } from "@/lib/marketing/seo";
 
-const crumbs = [
-  { label: "Home", href: "/" },
-  { label: "Contact", href: "/contact" },
-];
+const CONTACT_DESCRIPTION =
+  "Message GrowthRush's product specialists on WhatsApp to walk through your industry funnel, review live campaign examples or launch your first campaign today.";
 
 export const metadata = pageMetadata({
-  title: "Contact GrowthRush: Direct WhatsApp Support",
-  description:
-    "Message GrowthRush's product specialists to walk through your industry funnel, review live campaign examples or launch your first campaign today.",
+  title: "Contact GrowthRush on WhatsApp",
+  keywords: [
+    "contact growthrush",
+    "growthrush whatsapp support",
+    "ai lead generation agency contact",
+  ],
+  description: CONTACT_DESCRIPTION,
   path: "/contact",
 });
 
 export default function ContactPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={pageJsonLd({
+          type: "ContactPage",
+          path: "/contact",
+          name: help.connectTitle,
+          description: CONTACT_DESCRIPTION,
+          mainEntity: orgRef,
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow="Contact"
         icon={MessageCircle}
         title={help.title}

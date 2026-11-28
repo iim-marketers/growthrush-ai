@@ -14,16 +14,11 @@ import {
 } from "@/components/site/blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { blog } from "@/lib/marketing/resources";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
-
-const crumbs = [
-  { label: "Home", href: "/" },
-  { label: "Resources", href: "/resources" },
-  { label: "Blog", href: "/resources/blog" },
-];
+import { pageJsonLd, pageMetadata } from "@/lib/marketing/seo";
 
 export const metadata = pageMetadata({
   title: blog.metaTitle,
+  keywords: blog.keywords,
   description: blog.description,
   path: "/resources/blog",
 });
@@ -33,9 +28,15 @@ const goalIcons = [TrendingDown, MessageCircle];
 export default function BlogPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={pageJsonLd({
+          type: "CollectionPage",
+          path: "/resources/blog",
+          name: blog.title,
+          description: blog.description,
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow="Blog"
         icon={BookOpen}
         title={blog.title}

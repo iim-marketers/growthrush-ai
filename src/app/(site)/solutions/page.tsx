@@ -14,16 +14,12 @@ import {
   Section,
 } from "@/components/site/blocks";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
+import { pageJsonLd, pageMetadata } from "@/lib/marketing/seo";
 import { solutionPages, solutionsHub } from "@/lib/marketing/solutions";
-
-const crumbs = [
-  { label: "Home", href: "/" },
-  { label: "Solutions", href: "/solutions" },
-];
 
 export const metadata = pageMetadata({
   title: solutionsHub.metaTitle,
+  keywords: solutionsHub.keywords,
   description: solutionsHub.description,
   path: "/solutions",
 });
@@ -31,9 +27,19 @@ export const metadata = pageMetadata({
 export default function SolutionsPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={pageJsonLd({
+          type: "CollectionPage",
+          path: "/solutions",
+          name: solutionsHub.title,
+          description: solutionsHub.description,
+          items: solutionPages.map((p) => ({
+            name: p.name,
+            path: `/solutions/${p.slug}`,
+          })),
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow="Solutions"
         icon={LayoutGrid}
         title={solutionsHub.title}

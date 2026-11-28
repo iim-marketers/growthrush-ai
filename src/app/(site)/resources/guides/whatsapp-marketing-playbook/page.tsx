@@ -8,18 +8,13 @@ import {
 import { JsonLd } from "@/components/seo/json-ld";
 import { contactChannel } from "@/lib/marketing/contact";
 import { playbook } from "@/lib/marketing/resources";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
+import { pageJsonLd, pageMetadata } from "@/lib/marketing/seo";
 
 const path = "/resources/guides/whatsapp-marketing-playbook";
 
-const crumbs = [
-  { label: "Home", href: "/" },
-  { label: "Resources", href: "/resources" },
-  { label: "WhatsApp Marketing Playbook", href: path },
-];
-
 export const metadata = pageMetadata({
   title: playbook.metaTitle,
+  keywords: playbook.keywords,
   description: playbook.description,
   path,
 });
@@ -31,9 +26,14 @@ export default function PlaybookPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={pageJsonLd({
+          path,
+          name: playbook.title,
+          description: playbook.description,
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow="Free guide"
         icon={FileText}
         title={playbook.title}

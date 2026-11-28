@@ -9,15 +9,11 @@ import {
 import { JsonLd } from "@/components/seo/json-ld";
 import { company, SUPPORT_EMAIL } from "@/lib/marketing/contact";
 import { about } from "@/lib/marketing/resources";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
-
-const crumbs = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-];
+import { orgRef, pageJsonLd, pageMetadata } from "@/lib/marketing/seo";
 
 export const metadata = pageMetadata({
   title: about.metaTitle,
+  keywords: about.keywords,
   description: about.description,
   path: "/about",
 });
@@ -36,9 +32,16 @@ const facts = [
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={pageJsonLd({
+          type: "AboutPage",
+          path: "/about",
+          name: about.title,
+          description: about.description,
+          mainEntity: orgRef,
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow="About us"
         icon={Users}
         title={about.title}

@@ -7,16 +7,12 @@ import {
 } from "@/components/site/blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { resourcesHub } from "@/lib/marketing/resources";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
+import { pageJsonLd, pageMetadata } from "@/lib/marketing/seo";
 import { isMenu, siteNav, type NavGroup } from "@/lib/site-nav";
-
-const crumbs = [
-  { label: "Home", href: "/" },
-  { label: "Resources", href: "/resources" },
-];
 
 export const metadata = pageMetadata({
   title: resourcesHub.metaTitle,
+  keywords: resourcesHub.keywords,
   description: resourcesHub.description,
   path: "/resources",
 });
@@ -28,9 +24,18 @@ const groups: NavGroup[] =
 export default function ResourcesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={pageJsonLd({
+          type: "CollectionPage",
+          path: "/resources",
+          name: resourcesHub.title,
+          description: resourcesHub.description,
+          items: groups.flatMap((g) =>
+            g.links.map((l) => ({ name: l.label, path: l.href })),
+          ),
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow="Resources"
         icon={Library}
         title={resourcesHub.title}

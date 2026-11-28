@@ -20,7 +20,7 @@ import {
   type CaseStudyPage,
 } from "@/lib/marketing/case-studies";
 import { getFeature } from "@/lib/marketing/features";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
+import { articleEntity, pageJsonLd, pageMetadata } from "@/lib/marketing/seo";
 import { getSolution } from "@/lib/marketing/solutions";
 
 export const dynamicParams = false;
@@ -36,8 +36,10 @@ export async function generateMetadata({
   if (!study) return {};
   return pageMetadata({
     title: study.metaTitle,
+    keywords: study.keywords,
     description: study.description,
     path: `/case-studies/${study.slug}`,
+    type: "article",
   });
 }
 
@@ -47,17 +49,22 @@ export default async function CaseStudyPage({
   const study = getCaseStudy((await params).slug);
   if (!study) notFound();
 
-  const crumbs = [
-    { label: "Home", href: "/" },
-    { label: "Case Studies", href: "/case-studies" },
-    { label: study.name, href: `/case-studies/${study.slug}` },
-  ];
-
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={pageJsonLd({
+          path: `/case-studies/${study.slug}`,
+          name: study.title,
+          description: study.description,
+          mainEntity: articleEntity({
+            headline: study.title,
+            description: study.description,
+            about: study.name,
+            image: study.logo?.src,
+          }),
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow="Case study"
         icon={Trophy}
         title={study.title}

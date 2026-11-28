@@ -4,27 +4,38 @@ import { ContactCards } from "@/components/site/contact-cards";
 import { FaqList } from "@/components/site/faq-list";
 import { JsonLd } from "@/components/seo/json-ld";
 import { help } from "@/lib/marketing/resources";
-import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/marketing/seo";
+import { pageJsonLd, pageMetadata } from "@/lib/marketing/seo";
 
-const crumbs = [
-  { label: "Home", href: "/" },
-  { label: "FAQs", href: "/faqs" },
-];
+const FAQS_DESCRIPTION =
+  "Answers on budgets, ad approval, realtors, agencies, B2B lead generation and lead delivery speed, plus direct WhatsApp support from the GrowthRush team.";
 
 export const metadata = pageMetadata({
-  title: "FAQs: Help Center & Direct WhatsApp Support",
-  description:
-    "Answers on budgets, ad approval, realtors, agencies, B2B lead generation and lead delivery speed, plus direct WhatsApp support from the GrowthRush team.",
+  title: "FAQs: AI Lead Generation Help Center",
+  keywords: [
+    "growthrush faqs",
+    "ai lead generation faq",
+    "meta ads budget",
+    "b2b lead list companies",
+    "lead generation for marketing agencies",
+    "best lead generation for realtors",
+  ],
+  description: FAQS_DESCRIPTION,
   path: "/faqs",
 });
 
 export default function FaqsPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
-      <JsonLd data={faqJsonLd(help.faqs)} />
+      <JsonLd
+        data={pageJsonLd({
+          type: "FAQPage",
+          path: "/faqs",
+          name: help.title,
+          description: FAQS_DESCRIPTION,
+          questions: help.faqs,
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow="Help center"
         icon={HelpCircle}
         title={help.title}

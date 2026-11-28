@@ -17,7 +17,7 @@ import {
   getFeature,
   type FeaturePage,
 } from "@/lib/marketing/features";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
+import { pageJsonLd, pageMetadata, serviceEntity } from "@/lib/marketing/seo";
 
 export const dynamicParams = false;
 
@@ -32,6 +32,7 @@ export async function generateMetadata({
   if (!page) return {};
   return pageMetadata({
     title: page.metaTitle,
+    keywords: page.keywords,
     description: page.description,
     path: `/features/${page.slug}`,
   });
@@ -43,17 +44,21 @@ export default async function FeatureDetailPage({
   const page = getFeature((await params).slug);
   if (!page) notFound();
 
-  const crumbs = [
-    { label: "Home", href: "/" },
-    { label: "Features", href: "/features" },
-    { label: page.name, href: `/features/${page.slug}` },
-  ];
-
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={pageJsonLd({
+          path: `/features/${page.slug}`,
+          name: page.title,
+          description: page.description,
+          mainEntity: serviceEntity({
+            name: `GrowthRush ${page.name}`,
+            description: page.summary,
+            serviceType: page.name,
+          }),
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow={page.name}
         icon={page.icon}
         title={page.title}

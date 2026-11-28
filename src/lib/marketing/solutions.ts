@@ -14,9 +14,16 @@ export type SolutionPage = DetailPage & {
 };
 
 export const solutionsHub = {
-  metaTitle: "AI Lead Generation & B2B Lead Gen Solutions by Industry",
+  metaTitle: "AI Lead Generation Solutions by Industry",
+  keywords: [
+    "ai lead generation",
+    "b2b lead generation",
+    "franchise lead generation",
+    "lead generation by industry",
+    "whatsapp lead generation",
+  ],
   description:
-    "GrowthRush adapts AI lead generation, B2B lead generation and franchise lead generation to each industry's buying journey, delivering verified enquiries to WhatsApp.",
+    "GrowthRush adapts AI lead generation, B2B lead generation and franchise lead generation to each industry's buying journey, with leads on WhatsApp.",
   title:
     "AI Lead Generation & B2B Lead Gen Solutions Tailored to Your Industry",
   intro:
@@ -44,7 +51,14 @@ export const solutionPages: SolutionPage[] = [
     slug: "coaching-and-education",
     name: "Coaching & Education",
     summary: "Student enrollment and batch inquiries via WhatsApp.",
-    metaTitle: "Lead Generation for Coaching Institutes & Education",
+    metaTitle: "Lead Generation for Coaching & Education",
+    keywords: [
+      "coaching institute lead generation",
+      "education lead generation",
+      "student enrollment leads",
+      "admission leads",
+      "ai lead generation",
+    ],
     description:
       "AI lead generation for academies, test-prep centers and skill institutes: hyperlocal Meta ads with instant WhatsApp admission alerts for your counselors.",
     title: "Student Enrollment & Batch Inquiries via WhatsApp",
@@ -85,7 +99,14 @@ export const solutionPages: SolutionPage[] = [
     slug: "clinics-and-healthcare",
     name: "Clinics & Healthcare",
     summary: "Patient appointments booked directly on WhatsApp.",
-    metaTitle: "Patient Lead Generation for Clinics & Healthcare",
+    metaTitle: "Patient Lead Generation for Clinics",
+    keywords: [
+      "clinic lead generation",
+      "healthcare lead generation",
+      "patient appointment leads",
+      "dental clinic marketing",
+      "ai marketing",
+    ],
     description:
       "Connect nearby patients with your clinic's reception on WhatsApp using AI marketing and geo-radius targeting synced to your Google Business Profile.",
     title:
@@ -127,7 +148,14 @@ export const solutionPages: SolutionPage[] = [
     slug: "fitness-and-gyms",
     name: "Fitness & Gyms",
     summary: "Local membership signups on a predictable daily budget.",
-    metaTitle: "Gym & Fitness Lead Generation on a Predictable Budget",
+    metaTitle: "Gym & Fitness Lead Generation",
+    keywords: [
+      "gym lead generation",
+      "fitness lead generation",
+      "gym membership leads",
+      "gym marketing",
+      "ai lead generation",
+    ],
     description:
       "Hyperlocal AI lead generation for gyms, yoga studios and fitness clubs that turns neighborhood Meta traffic into WhatsApp trial passes and memberships.",
     title: "Local Gym Membership Signups on a Predictable Budget",
@@ -170,6 +198,13 @@ export const solutionPages: SolutionPage[] = [
     name: "EV & Automotive",
     summary: "High-intent showroom test-ride bookings.",
     metaTitle: "EV & Automotive Dealership Lead Generation",
+    keywords: [
+      "ev dealership lead generation",
+      "automotive lead generation",
+      "test ride bookings",
+      "two wheeler dealer leads",
+      "ai lead generation",
+    ],
     description:
       "Drive high-intent showroom test-ride bookings with localized AI lead generation and instant WhatsApp sales routing for EV and automotive dealerships.",
     title: "Showroom Test-Ride Bookings for EV & Automotive Dealerships",
@@ -211,7 +246,15 @@ export const solutionPages: SolutionPage[] = [
     slug: "manufacturers-and-b2b",
     name: "Manufacturers & B2B",
     summary: "Regional distributor, dealer, and franchise leads.",
-    metaTitle: "AI B2B Lead Generation & Franchise Lead Generation",
+    metaTitle: "AI B2B Lead Generation & Franchise Leads",
+    keywords: [
+      "ai b2b lead generation",
+      "b2b lead generation",
+      "b2b lead gen",
+      "franchise lead generation",
+      "distributor lead generation",
+      "dealer lead generation",
+    ],
     description:
       "AI B2B lead generation for manufacturers: pin-code targeting and intent-qualified creatives that bring distributor, dealer and franchise enquiries to WhatsApp.",
     title:
@@ -254,7 +297,15 @@ export const solutionPages: SolutionPage[] = [
     slug: "retail-and-d2c",
     name: "Retail & D2C",
     summary: "Direct WhatsApp catalog inquiries and order generation.",
-    metaTitle: "WhatsApp Catalog & Order Generation for Retail & D2C",
+    metaTitle: "WhatsApp Order Generation for Retail & D2C",
+    keywords: [
+      "whatsapp catalog",
+      "d2c lead generation",
+      "retail lead generation",
+      "whatsapp commerce",
+      "ai for marketing",
+      "ai lead generator",
+    ],
     description:
       "Turn Meta product discovery into WhatsApp catalog conversations and repeat orders with AI-generated product creatives and frictionless chat checkout.",
     title: "Direct WhatsApp Catalog & Order Generation for Retail & D2C",

@@ -21,7 +21,7 @@ import {
 import { JsonLd } from "@/components/seo/json-ld";
 import { getCaseStudy } from "@/lib/marketing/case-studies";
 import { featurePages } from "@/lib/marketing/features";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
+import { pageJsonLd, pageMetadata, serviceEntity } from "@/lib/marketing/seo";
 import { getSolution, solutionPages } from "@/lib/marketing/solutions";
 
 export const dynamicParams = false;
@@ -37,6 +37,7 @@ export async function generateMetadata({
   if (!page) return {};
   return pageMetadata({
     title: page.metaTitle,
+    keywords: page.keywords,
     description: page.description,
     path: `/solutions/${page.slug}`,
   });
@@ -50,18 +51,23 @@ export default async function SolutionDetailPage({
   const page = getSolution((await params).slug);
   if (!page) notFound();
 
-  const crumbs = [
-    { label: "Home", href: "/" },
-    { label: "Solutions", href: "/solutions" },
-    { label: page.name, href: `/solutions/${page.slug}` },
-  ];
   const study = page.caseStudy ? getCaseStudy(page.caseStudy) : undefined;
 
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={pageJsonLd({
+          path: `/solutions/${page.slug}`,
+          name: page.title,
+          description: page.description,
+          mainEntity: serviceEntity({
+            name: `AI lead generation for ${page.name}`,
+            description: page.summary,
+            serviceType: "Lead generation",
+          }),
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow={page.name}
         icon={page.icon}
         title={page.title}

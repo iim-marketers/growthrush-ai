@@ -1,14 +1,12 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, ChevronRight, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, type LucideIcon } from "lucide-react";
 import { Inline } from "@/components/legal/legal-doc";
 import { caseStudyPages } from "@/lib/marketing/case-studies";
 import { contactChannel } from "@/lib/marketing/contact";
 import type { Highlight, Point } from "@/lib/marketing/types";
 import { cn } from "@/lib/utils";
-
-export type Crumb = { label: string; href: string };
 
 export function Container({
   className,
@@ -36,37 +34,6 @@ export const primaryButton =
 export const secondaryButton =
   "inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 font-display text-[0.95rem] font-bold text-ink transition-colors hover:border-white/25 hover:bg-white/10";
 
-function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
-  return (
-    <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-1.5 text-[0.8rem] text-faint">
-        {crumbs.map((crumb, i) => {
-          const last = i === crumbs.length - 1;
-          return (
-            <li key={crumb.href} className="flex items-center gap-1.5">
-              {last ? (
-                <span aria-current="page" className="text-subtle">
-                  {crumb.label}
-                </span>
-              ) : (
-                <>
-                  <Link
-                    href={crumb.href}
-                    className="transition-colors hover:text-ink"
-                  >
-                    {crumb.label}
-                  </Link>
-                  <ChevronRight size={13} aria-hidden />
-                </>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
-  );
-}
-
 export function Eyebrow({
   icon: Icon,
   children,
@@ -83,7 +50,6 @@ export function Eyebrow({
 }
 
 export function PageHero({
-  crumbs,
   eyebrow,
   icon,
   title,
@@ -92,7 +58,6 @@ export function PageHero({
   secondary,
   children,
 }: {
-  crumbs: Crumb[];
   eyebrow: string;
   icon?: LucideIcon;
   title: string;
@@ -121,11 +86,9 @@ export function PageHero({
         />
       </div>
 
-      <Container className="relative pt-6 pb-14 sm:pt-8 sm:pb-18 lg:pb-20">
-        <Breadcrumbs crumbs={crumbs} />
+      <Container className="relative pt-12 pb-14 sm:pt-16 sm:pb-18 lg:pt-20 lg:pb-20">
         <div
           className={cn(
-            "mt-8 sm:mt-10",
             aside &&
               "lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-14",
           )}

@@ -13,6 +13,7 @@ export type DetailPage = {
   name: string;
   summary: string;
   metaTitle: string;
+  keywords: string[];
   description: string;
   title: string;
   intro: string;

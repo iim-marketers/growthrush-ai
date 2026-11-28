@@ -8,23 +8,20 @@ import {
   secondaryButton,
 } from "@/components/site/blocks";
 import { FaqList } from "@/components/site/faq-list";
+import { SITE_URL } from "@/lib/site";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqs as homeFaqs } from "@/lib/landing-data";
 import { contactChannel } from "@/lib/marketing/contact";
+import { pricingPage } from "@/lib/marketing/pricing";
 import { help } from "@/lib/marketing/resources";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
+import { pageJsonLd, pageMetadata } from "@/lib/marketing/seo";
 import type { Plan } from "@/lib/plans";
 import { getOfferedPlans } from "@/lib/queries";
 
-const crumbs = [
-  { label: "Home", href: "/" },
-  { label: "Pricing", href: "/pricing" },
-];
-
 export const metadata = pageMetadata({
-  title: "Pricing: AI Lead Generation Plans from ₹300/day Ad Budget",
-  description:
-    "Simple GrowthRush plans covering creatives, targeting and daily management. Your Meta ad budget stays in your own account, starting at ₹300/day.",
+  title: pricingPage.metaTitle,
+  keywords: pricingPage.keywords,
+  description: pricingPage.description,
   path: "/pricing",
 });
 
@@ -39,13 +36,30 @@ export default async function PricingPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={pageJsonLd({
+          path: "/pricing",
+          name: pricingPage.title,
+          description: pricingPage.description,
+          mainEntity: {
+            "@type": "OfferCatalog",
+            name: "GrowthRush plans",
+            itemListElement: plans.map((plan) => ({
+              "@type": "Offer",
+              name: plan.name,
+              description: plan.description,
+              price: (plan.pricePaise / 100).toFixed(2),
+              priceCurrency: "INR",
+              url: `${SITE_URL}/pricing`,
+            })),
+          },
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow="Pricing"
         icon={Tag}
-        title="Simple plans. Your ad budget stays yours."
-        intro="Try GrowthRush for a week, or go straight to fully managed monthly growth. The plan fee covers creatives, targeting and daily optimisation—your Meta ad spend stays in your own account, starting at **₹300/day**."
+        title={pricingPage.title}
+        intro={pricingPage.intro}
         secondary={{
           label: "Estimate your leads",
           href: "/resources/tools/cpl-calculator",

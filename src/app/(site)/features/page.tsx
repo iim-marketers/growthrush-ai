@@ -10,15 +10,11 @@ import {
 } from "@/components/site/blocks";
 import { JsonLd } from "@/components/seo/json-ld";
 import { featurePages, featuresHub } from "@/lib/marketing/features";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/marketing/seo";
-
-const crumbs = [
-  { label: "Home", href: "/" },
-  { label: "Features", href: "/features" },
-];
+import { pageJsonLd, pageMetadata } from "@/lib/marketing/seo";
 
 export const metadata = pageMetadata({
   title: featuresHub.metaTitle,
+  keywords: featuresHub.keywords,
   description: featuresHub.description,
   path: "/features",
 });
@@ -26,9 +22,19 @@ export const metadata = pageMetadata({
 export default function FeaturesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={pageJsonLd({
+          type: "CollectionPage",
+          path: "/features",
+          name: featuresHub.title,
+          description: featuresHub.description,
+          items: featurePages.map((p) => ({
+            name: p.name,
+            path: `/features/${p.slug}`,
+          })),
+        })}
+      />
       <PageHero
-        crumbs={crumbs}
         eyebrow="Features"
         icon={Sparkles}
         title={featuresHub.title}

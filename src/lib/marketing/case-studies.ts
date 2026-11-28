@@ -7,6 +7,7 @@ export type CaseStudyPage = {
   metricLabel: string;
   summary: string;
   metaTitle: string;
+  keywords: string[];
   description: string;
   title: string;
   category: string;
@@ -26,7 +27,13 @@ export type CaseStudyPage = {
 };
 
 export const caseStudiesHub = {
-  metaTitle: "Verified Client Results & Lead Generation Case Studies",
+  metaTitle: "Lead Generation Case Studies & Client Results",
+  keywords: [
+    "lead generation case studies",
+    "ai lead generator results",
+    "b2b lead generation case study",
+    "meta ads case study",
+  ],
   description:
     "See how Haldiram, Mercstone EV and Apex Fitness use GrowthRush's AI lead generator, B2B lead generation and local targeting to scale their pipeline.",
   title: "Verified Client Results: Real Leads, Lower CPL, Measurable Pipeline",
@@ -53,8 +60,14 @@ export const caseStudyPages: CaseStudyPage[] = [
     metric: "4,000+",
     metricLabel: "distributor leads generated",
     summary: "4,000+ distributor leads via structured AI B2B lead generation.",
-    metaTitle:
-      "Haldiram’s: 4,000+ Distributor Leads with AI B2B Lead Generation",
+    metaTitle: "Haldiram’s: 4,000+ Distributor Leads with AI",
+    keywords: [
+      "haldiram case study",
+      "distributor lead generation",
+      "ai b2b lead generation",
+      "b2b lead gen",
+      "fmcg lead generation",
+    ],
     description:
       "How Haldiram's generated 4,000+ distributor leads using GrowthRush's AI B2B lead generation, territory targeting and instant WhatsApp routing.",
     title:
@@ -97,7 +110,14 @@ export const caseStudyPages: CaseStudyPage[] = [
     metricLabel: "monthly test-ride bookings",
     summary:
       "+150% monthly test-ride bookings through hyperlocal targeting and instant WhatsApp routing.",
-    metaTitle: "Mercstone EV: +150% Monthly Showroom Test-Ride Bookings",
+    metaTitle: "Mercstone EV: +150% Test-Ride Bookings",
+    keywords: [
+      "mercstone ev case study",
+      "ev dealership leads",
+      "test ride bookings",
+      "local targeting",
+      "whatsapp lead delivery",
+    ],
     description:
       "How Mercstone EV increased monthly showroom test-ride bookings by 150% with GrowthRush's Local Targeting Engine and WhatsApp Lead Delivery.",
     title:
@@ -158,7 +178,14 @@ export const caseStudyPages: CaseStudyPage[] = [
     metricLabel: "local gym signups",
     summary:
       "High-volume local gym signups achieved on a controlled daily budget.",
-    metaTitle: "Apex Fitness: High-Volume Local Gym Signups on a Set Budget",
+    metaTitle: "Apex Fitness: High-Volume Local Gym Signups",
+    keywords: [
+      "apex fitness case study",
+      "gym lead generation",
+      "gym membership signups",
+      "ai for marketing",
+      "local targeting",
+    ],
     description:
       "How Apex Fitness drove high-volume local gym membership signups with neighborhood radius targeting, daily bid optimization and WhatsApp trial-pass alerts.",
     title:
