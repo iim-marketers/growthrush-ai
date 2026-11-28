@@ -8,6 +8,7 @@ import { Results } from "@/components/landing/results";
 import { Faq } from "@/components/landing/faq";
 import { Closing } from "@/components/landing/closing";
 import { SiteFooter } from "@/components/landing/site-footer";
+import { SiteHeader } from "@/components/landing/site-header";
 import { JsonLd } from "@/components/seo/json-ld";
 import { landingJsonLd } from "@/lib/structured-data";
 
@@ -23,6 +24,7 @@ export default function LandingPage() {
   return (
     <>
       <JsonLd data={landingJsonLd(DESCRIPTION)} />
+      <SiteHeader />
       <main>
         <Hero />
         <LogoGrid />

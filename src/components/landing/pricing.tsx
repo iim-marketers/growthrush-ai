@@ -7,22 +7,38 @@ import { SectionLabel } from "./how-it-works";
 import type { Plan } from "@/lib/plans";
 import { cn, formatRupees } from "@/lib/utils";
 
-export function Pricing({ plans }: { plans: Plan[] }) {
+export function Pricing({
+  plans,
+  showIntro = true,
+}: {
+  plans: Plan[];
+  showIntro?: boolean;
+}) {
   return (
-    <section id="pricing" className="scroll-mt-24 py-20 sm:py-28">
+    <section
+      id="pricing"
+      className={cn(
+        "scroll-mt-24",
+        showIntro ? "py-20 sm:py-28" : "py-14 sm:py-18",
+      )}
+    >
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <SectionLabel>Pricing</SectionLabel>
-          <h2 className="mt-4 text-[clamp(1.75rem,1.2rem+2.2vw,2.75rem)] leading-tight">
-            Plans that pay for themselves
-          </h2>
-          <p className="mt-4 text-base text-subtle sm:text-lg">
-            Try it for a week, or go straight to fully managed monthly growth.
-            No lock-in either way.
-          </p>
-        </Reveal>
+        {showIntro && (
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <SectionLabel>Pricing</SectionLabel>
+            <h2 className="mt-4 text-[clamp(1.75rem,1.2rem+2.2vw,2.75rem)] leading-tight">
+              Plans that pay for themselves
+            </h2>
+            <p className="mt-4 text-base text-subtle sm:text-lg">
+              Try it for a week, or go straight to fully managed monthly growth.
+              No lock-in either way.
+            </p>
+          </Reveal>
+        )}
 
-        <Stagger className="mt-14 grid gap-5 md:grid-cols-2">
+        <Stagger
+          className={cn("grid gap-5 md:grid-cols-2", showIntro && "mt-14")}
+        >
           {plans.map((plan) => (
             <StaggerItem key={plan.id}>
               <div
@@ -47,9 +63,7 @@ export function Pricing({ plans }: { plans: Plan[] }) {
                 <h3 className="font-display text-xl font-extrabold text-ink">
                   {plan.name}
                 </h3>
-                <p className="mt-1.5 text-sm text-subtle">
-                  {plan.description}
-                </p>
+                <p className="mt-1.5 text-sm text-subtle">{plan.description}</p>
 
                 <div className="mt-6 flex items-baseline gap-2">
                   {plan.compareAtPaise ? (
